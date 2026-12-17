@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { EditorialClose, InteriorShell } from "@/components/interior";
 import { Section, SectionEyebrow } from "@/components/ui";
 import { programsPage } from "@/content/siteContent";
+import { KuchingoroProposal } from "./KuchingoroProposal";
 
 export const metadata: Metadata = {
   title: programsPage.metadata.title,
@@ -53,6 +54,8 @@ export default function ProgramsPage() {
             </p>
           </aside>
         </div>
+
+        <KuchingoroProposal />
 
         <nav
           aria-label={programsPage.intro.indexLabel}
