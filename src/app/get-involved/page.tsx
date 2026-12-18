@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ArchivePlate } from "@/components/sections/ArchivePlate";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { InteriorShell } from "@/components/interior";
@@ -33,13 +33,13 @@ export default function GetInvolvedPage() {
 
   return (
     <InteriorShell>
-      <Section background="forest" pad="default" className="relative">
-        <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
+      <Section background="forest" pad="default" className="relative archive-intro">
+        <div className="origin-grid">
+          <div>
             <SectionEyebrow theme="dark">
               {getInvolvedPage.intro.eyebrow}
             </SectionEyebrow>
-            <h1 className="rr-title-page mt-5 max-w-[12ch] font-display font-medium text-cream">
+            <h1 className="rr-title-page mt-5 max-w-[14ch] font-display font-medium text-cream">
               {getInvolvedPage.intro.heading}
             </h1>
             <p className="mt-8 max-w-[62ch] font-sans text-[clamp(1rem,1.7vw,1.2rem)] leading-[1.75] text-cream-muted">
@@ -57,15 +57,16 @@ export default function GetInvolvedPage() {
                 {getInvolvedPage.intro.secondaryCta.label}
               </Button>
             </div>
-          </div>
-          <aside className="border-y border-olive/40 py-6 lg:col-span-4 lg:mb-1">
+            <aside className="mt-8 border-t border-olive/40 pt-5">
             <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-leaf">
               {getInvolvedPage.intro.status}
             </p>
             <p className="mt-5 font-sans text-sm leading-[1.75] text-cream-muted">
               {getInvolvedPage.intro.qualification}
             </p>
-          </aside>
+            </aside>
+          </div>
+          <ArchivePlate photo={images.packingWarmlight} lead />
         </div>
       </Section>
 
@@ -90,7 +91,7 @@ export default function GetInvolvedPage() {
           </p>
         </div>
 
-        <div className="mt-14 border-b border-line">
+        <div className="archive-routes mt-14 border-b border-line">
           {getInvolvedPage.pathways.entries.map((pathway, index) => (
             <article
               key={pathway.value}
@@ -167,24 +168,9 @@ export default function GetInvolvedPage() {
 
       <Section background="forest" pad="roomy">
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
-          <figure className="lg:col-span-8">
-            <Image
-              src={closingImage.src}
-              alt={closingImage.alt}
-              width={closingImage.width}
-              height={closingImage.height}
-              sizes="(max-width: 1024px) 100vw, 746px"
-              className="h-auto w-full"
-            />
-            <figcaption className="mt-3 grid gap-1 border-t border-olive/40 pt-3 sm:grid-cols-[1fr_auto] sm:gap-5">
-              <span className="font-sans text-sm font-medium text-cream">
-                {closingImage.place}
-              </span>
-              <span className="font-mono text-[0.6875rem] text-cream-muted sm:text-right">
-                {closingImage.stamp}
-              </span>
-            </figcaption>
-          </figure>
+          <div className="lg:col-span-8">
+            <ArchivePlate photo={closingImage} sizes="(max-width: 1024px) 100vw, 746px" />
+          </div>
           <div className="border-t border-olive/40 pt-6 lg:col-start-10 lg:col-span-3">
             <SectionEyebrow theme="dark">
               {getInvolvedPage.close.eyebrow}

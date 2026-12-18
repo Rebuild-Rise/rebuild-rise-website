@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { ArchivePlate } from "@/components/sections/ArchivePlate";
 import { EditorialClose, InteriorShell } from "@/components/interior";
 import {
   AmpText,
@@ -23,16 +23,15 @@ export const metadata: Metadata = {
 };
 
 const archiveRows = [
-  aboutPage.archive.imageKeys.slice(0, 3),
+  aboutPage.archive.imageKeys.slice(1, 3),
   aboutPage.archive.imageKeys.slice(3, 6),
   aboutPage.archive.imageKeys.slice(6, 9),
 ];
 
 const archivePlacements = [
   [
-    "md:col-span-6",
-    "md:col-span-3 md:mt-12",
-    "md:col-span-3 md:mt-28",
+    "md:col-span-5",
+    "md:col-span-5 md:col-start-7 md:mt-28",
   ],
   [
     "md:col-span-5",
@@ -46,37 +45,6 @@ const archivePlacements = [
   ],
 ];
 
-function ArchiveFigure({
-  imageKey,
-  className,
-}: {
-  imageKey: string;
-  className?: string;
-}) {
-  const image = images[imageKey];
-
-  return (
-    <figure className={cn("min-w-0 self-start", className)}>
-      <Image
-        src={image.src}
-        alt={image.alt}
-        width={image.width}
-        height={image.height}
-        sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1199px) 45vw, 520px"
-        className="h-auto w-full"
-      />
-      <figcaption className="mt-3 grid min-w-0 gap-1 border-t border-line pt-2.5">
-        <span className="min-w-0 break-words font-sans text-sm font-medium leading-[1.5] text-forest">
-          {image.place}
-        </span>
-        <span className="min-w-0 break-words font-mono text-[0.6875rem] leading-[1.5] text-ink-muted">
-          {image.stamp}
-        </span>
-      </figcaption>
-    </figure>
-  );
-}
-
 export default function AboutPage() {
   return (
     <InteriorShell className="bg-cream">
@@ -86,8 +54,8 @@ export default function AboutPage() {
         aria-labelledby="about-title"
         className="border-t border-line"
       >
-        <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-8">
+        <div className="origin-grid">
+          <div>
             <SectionEyebrow>{aboutPage.intro.eyebrow}</SectionEyebrow>
             <h1
               id="about-title"
@@ -98,24 +66,19 @@ export default function AboutPage() {
             <p className="mt-8 max-w-[62ch] font-sans text-[clamp(1.05rem,1.5vw,1.25rem)] leading-[1.7] text-ink-muted">
               {aboutPage.intro.body}
             </p>
+            <ul className="mt-7 flex flex-wrap gap-x-6 border-y border-walnut/30">
+              {aboutPage.intro.status.map((item) => (
+                <li
+                  key={item}
+                  className="py-3 font-mono text-xs uppercase tracking-wider text-walnut"
+                >
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <a href="#field-archive" className="archive-jump">Explore the field archive ↓</a>
           </div>
-
-          <ul className="border-y border-walnut/30 lg:col-span-3 lg:col-start-10">
-            {aboutPage.intro.status.map((item, index) => (
-              <li
-                key={item}
-                className={cn(
-                  "grid grid-cols-[2rem_1fr] gap-3 py-4 font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-walnut",
-                  index > 0 && "border-t border-line",
-                )}
-              >
-                <span aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <span>{item}</span>
-              </li>
-            ))}
-          </ul>
+          <ArchivePlate photo={images[aboutPage.archive.imageKeys[0]]} lead />
         </div>
 
         <div
@@ -199,7 +162,7 @@ export default function AboutPage() {
       <Section
         background="ivory"
         pad="roomy"
-        aria-labelledby="about-archive"
+        id="field-archive" aria-labelledby="about-archive"
       >
         <div className="grid gap-8 md:grid-cols-12 md:items-end">
           <div className="md:col-span-6">
@@ -227,11 +190,9 @@ export default function AboutPage() {
               className="grid items-start gap-12 md:grid-cols-12 md:gap-6"
             >
               {row.map((imageKey, imageIndex) => (
-                <ArchiveFigure
-                  key={imageKey}
-                  imageKey={imageKey}
-                  className={archivePlacements[rowIndex][imageIndex]}
-                />
+                <div key={imageKey} className={archivePlacements[rowIndex][imageIndex]}>
+                  <ArchivePlate photo={images[imageKey]} sizes="(max-width: 767px) 100vw, 45vw" />
+                </div>
               ))}
             </div>
           ))}

@@ -86,6 +86,7 @@ function MovementChapter({
         "border-t border-walnut/20",
         index === 1 ? "bg-ivory" : "bg-cream",
       )}
+      id={`movement-${index + 1}`}
       aria-labelledby={`movement-${index + 1}-heading`}
     >
       <Container className="grid gap-10 py-[clamp(4rem,10vh,7.5rem)] lg:grid-cols-12 lg:items-start lg:gap-14">
@@ -223,6 +224,15 @@ export default function ModelPage() {
             </aside>
           </div>
 
+          <nav className="movement-index" aria-label="Explore the model">
+            {modelPage.movements.map((movement, index) => (
+              <a key={movement.heading} href={`#movement-${index + 1}`}>
+                <span aria-hidden>0{index + 1}</span>
+                {movement.heading}
+                <span aria-hidden>↓</span>
+              </a>
+            ))}
+          </nav>
           <SequenceRail />
         </Container>
       </section>
