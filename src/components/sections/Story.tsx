@@ -1,24 +1,22 @@
+import { ArchivePlate } from "./ArchivePlate";
 import { Container, Reveal, SectionEyebrow } from "@/components/ui";
-import { story } from "@/content/siteContent";
+import { story, images } from "@/content/siteContent";
 
 export function Story() {
+  const photo = images.packingTeam;
   return (
     <section id="story" aria-labelledby="story-heading" className="bg-cream text-ink">
       <Container className="pt-[clamp(3rem,7vh,4.5rem)] pb-[clamp(3rem,6vh,4rem)]">
         <Reveal>
-          <div className="grid gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <SectionEyebrow theme="light">{story.eyebrow}</SectionEyebrow>
-              <h2
-                id="story-heading"
-                className="font-display text-[clamp(2rem,3.8vw,2.75rem)] font-medium leading-[1.08]"
-              >
+          <div className="origin-grid">
+            <ArchivePlate photo={photo} sizes="(max-width: 760px) 100vw, (max-width: 1120px) 50vw, 530px" />
+            <div>
+              <SectionEyebrow>{story.eyebrow}</SectionEyebrow>
+              <h2 id="story-heading" className="rr-title-section mt-4 font-display font-medium">
                 {story.heading}
               </h2>
+              <p className="mt-6 leading-relaxed">{story.body}</p>
             </div>
-            <p className="max-w-[52ch] font-sans text-base leading-[1.75] text-ink-muted lg:col-span-5 lg:pt-8">
-              {story.body}
-            </p>
           </div>
         </Reveal>
       </Container>

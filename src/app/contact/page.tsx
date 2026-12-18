@@ -40,7 +40,7 @@ export default async function ContactPage({
 
   return (
     <InteriorShell>
-      <Section background="forest" pad="default">
+      <Section background="forest" pad="default" className="archive-intro">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <SectionEyebrow theme="dark">
@@ -57,19 +57,17 @@ export default async function ContactPage({
             <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-leaf">
               {contactPage.intro.status}
             </p>
-            <p className="mt-5 max-w-[36ch] font-sans text-sm leading-[1.75] text-cream-muted">
-              Volunteer applications, structured inquiries, and general correspondence each have a distinct route below.
-            </p>
+            <a href="#contact-routes" className="archive-jump text-cream">Choose a route ↓</a>
           </aside>
         </div>
       </Section>
 
-      <Section background="cream" pad="tight" aria-labelledby="contact-routes-heading">
+      <Section id="contact-routes" background="ivory" pad="tight" aria-labelledby="contact-routes-heading">
         <SectionEyebrow>{contactPage.routes.eyebrow}</SectionEyebrow>
         <h2 id="contact-routes-heading" className="sr-only">
           Contact routes
         </h2>
-        <div className="mt-6 border-b border-line">
+        <div className="archive-routes mt-6 border-b border-line">
           {contactPage.routes.entries.map((route) => (
             <article
               key={route.number}

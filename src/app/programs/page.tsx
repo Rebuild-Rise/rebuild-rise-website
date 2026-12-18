@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { EditorialClose, InteriorShell } from "@/components/interior";
 import { Section, SectionEyebrow } from "@/components/ui";
 import { programsPage } from "@/content/siteContent";
+import { BriefLinks } from "./BriefLinks";
+import { Plus } from "lucide-react";
 import { KuchingoroProposal } from "./KuchingoroProposal";
 
 export const metadata: Metadata = {
@@ -26,87 +28,38 @@ export default function ProgramsPage() {
         pad="roomy"
         aria-labelledby="programs-page-heading"
       >
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-x-8">
-          <div className="lg:col-span-8">
+        <div className="programme-intro">
+          <div>
             <SectionEyebrow>{programsPage.intro.eyebrow}</SectionEyebrow>
-            <h1
-              id="programs-page-heading"
-              className="rr-title-page mt-5 max-w-[18ch] font-display font-medium text-ink"
-            >
-              {programsPage.intro.heading}
+            <h1 id="programs-page-heading" className="rr-title-page mt-4 font-display font-medium text-ink">
+              Our programmes
             </h1>
-            <p className="mt-8 max-w-[63ch] font-sans text-base leading-[1.8] text-ink-muted sm:text-[1.0625rem]">
-              {programsPage.intro.body}
+            <p className="mt-5 max-w-[52ch] leading-relaxed text-ink-muted">
+              {programsPage.intro.statusValue} We’re exploring how health, learning,
+              livelihoods and local support can work together in one community.
             </p>
           </div>
-
-          <aside className="self-end border-y border-walnut/30 py-6 lg:col-span-4 lg:mb-1">
-            <div className="flex items-baseline justify-between gap-5">
-              <p className="font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-walnut">
-                {programsPage.intro.statusLabel}
-              </p>
-              <p className="text-right font-mono text-[0.6875rem] uppercase tracking-[0.14em] text-forest">
-                {programsPage.intro.statusValue}
-              </p>
-            </div>
-            <p className="mt-6 max-w-[42ch] border-t border-line pt-5 font-sans text-sm leading-[1.75] text-ink-muted">
-              {programsPage.intro.statusBody}
-            </p>
-          </aside>
+          <nav aria-label="Explore programmes">
+            <a href="#new-kuchingoro">New Kuchingoro proposals <span aria-hidden>↓</span></a>
+            <a href="#briefs">Explore all four areas <span aria-hidden>↓</span></a>
+          </nav>
         </div>
-
-        <KuchingoroProposal />
-
-        <nav
-          aria-label={programsPage.intro.indexLabel}
-          className="mt-[clamp(3.5rem,8vh,5.5rem)] border-t border-walnut/30"
-        >
-          <p className="py-4 font-mono text-[0.6875rem] uppercase tracking-[0.16em] text-walnut">
-            {programsPage.intro.indexLabel}
-          </p>
-          <ol className="grid md:grid-cols-2 md:gap-x-8">
-            {programsPage.areas.map((area, index) => (
-              <li key={area.heading} className="border-t border-line">
-                <a
-                  href={"#" + area.slug}
-                  className="group grid min-w-0 grid-cols-[3rem_minmax(0,1fr)] gap-x-4 py-5 outline-offset-4 md:min-h-[7.5rem] md:grid-cols-[3rem_minmax(0,1fr)_auto] md:pr-3"
-                >
-                  <span className="font-mono text-[0.6875rem] tracking-[0.14em] text-walnut">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <span className="max-w-[22ch] font-display text-[1.2rem] font-medium leading-[1.2] text-ink transition-colors group-hover:text-walnut group-focus-visible:text-walnut">
-                    {area.heading}
-                  </span>
-                  <span className="col-start-2 mt-4 self-start font-mono text-[0.625rem] uppercase tracking-[0.12em] text-walnut md:col-start-3 md:row-start-1 md:mt-0 md:justify-self-end">
-                    {programsPage.intro.viewBriefLabel}{" "}
-                    <span aria-hidden="true">↓</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
-        </nav>
       </Section>
+      <KuchingoroProposal />
 
-      <Section background="cream" pad="tight">
-        <div>
+      <Section background="cream" pad="tight" id="briefs" className="briefs">
+        <BriefLinks />
+        <h2 className="rr-title-section font-display font-medium">{programsPage.intro.indexLabel}</h2>
+        <p className="mt-4 max-w-[68ch] text-ink-muted">{programsPage.intro.statusBody}</p>
+        <div className="mt-8">
           {programsPage.areas.map((area) => (
-            <article
-              id={area.slug}
-              key={area.heading}
-              className="rr-working-folio scroll-mt-8 border-t border-walnut/30 py-[clamp(3.5rem,7vh,5.5rem)] first:pt-[clamp(2.5rem,5vh,4rem)]"
-            >
-              <header className="rr-working-folio__header grid min-w-0 gap-y-6 xl:grid-cols-12 xl:gap-x-8">
-                <div className="xl:col-span-2">
-                  <SectionEyebrow>{area.eyebrow}</SectionEyebrow>
-                </div>
-                <h2 className="rr-title-chapter max-w-[20ch] font-display font-medium text-ink xl:col-span-5">
-                  {area.heading}
-                </h2>
-                <p className="max-w-[46ch] font-sans text-base leading-[1.78] text-ink-muted xl:col-span-4 xl:col-start-9 xl:pt-1">
-                  {area.intro}
-                </p>
-              </header>
+            <details key={area.slug} id={area.slug} className="rr-working-folio">
+              <summary>
+                <span className="field-label">{area.eyebrow}</span>
+                <span className="brief-title">{area.heading}</span>
+                <Plus aria-hidden />
+              </summary>
+              <p className="max-w-[60ch] text-ink-muted">{area.intro}</p>
 
               <dl className="mt-10 grid min-w-0 border-y border-line xl:ml-[16.666%] xl:mt-12 xl:grid-cols-12">
                 <div className="rr-working-folio__field border-b border-line py-6 xl:col-span-8 xl:border-r xl:pr-8 xl:py-8">
@@ -145,7 +98,7 @@ export default function ProgramsPage() {
                   </dd>
                 </div>
               </dl>
-            </article>
+            </details>
           ))}
         </div>
       </Section>
